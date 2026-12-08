@@ -73,8 +73,8 @@ lane translations generate [flags]
 
 ```
   -c, --configuration stringArray   A configuration string consisting of space separated row index and output path. Multiple configurations can be added, but one is required
-  -l, --fill-in                     Fill in the value from the main/default language if a value is missing for the current language
-  -h, --help                        help for generate
+  -l, --fill-in[=true|false]        Fill in the value from the main/default language if a value is missing for the current language
+  -h, --help[=true|false]           help for generate
   -k, --index int                   The index of the key row (Required)
   -i, --input string                Path to a CSV file containing a key row and a row for each language (Required)
   -m, --main-index int              Required by type ios and by option fill-in. The index of the main/default language row
