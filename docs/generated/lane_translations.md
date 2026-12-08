@@ -9,7 +9,7 @@ Download translations from google sheets and/or generate translations from local
 ### Options
 
 ```
-  -h, --help   help for translations
+  -h, --help[=true|false]   help for translations
 ```
 
 ### SEE ALSO

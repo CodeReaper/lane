@@ -27,7 +27,7 @@ lane translations list [flags]
 
 ```
   -c, --credentials string   A path to the credentials json file issued by Google (Required).
-  -h, --help                 help for list
+  -h, --help[=true|false]    help for list
 ```
 
 ### SEE ALSO

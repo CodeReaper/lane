@@ -29,7 +29,7 @@ lane translations download [flags]
   -c, --credentials string   A path to the credentials json file issued by Google (Required). More details under help
   -d, --document string      The document id of the sheet to download (Required). Found in its url, e.g. https://docs.google.com/spreadsheets/d/<document-id>/edit#gid=0
   -f, --format string        The format of the output, defaults to csv
-  -h, --help                 help for download
+  -h, --help[=true|false]    help for download
   -o, --output string        Path to save output file (Required)
 ```
 

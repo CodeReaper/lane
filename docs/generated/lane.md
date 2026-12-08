@@ -9,7 +9,7 @@ lane is a task automation helper that works well with tools like make.
 ### Options
 
 ```
-  -h, --help   help for lane
+  -h, --help[=true|false]   help for lane
 ```
 
 ### SEE ALSO
