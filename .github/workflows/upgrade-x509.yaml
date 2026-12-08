@@ -1,0 +1,52 @@
+# A workflow to update a single dependency that dependabot fails to update. See https://github.com/dependabot/dependabot-core/issues/16539
+
+name: Upgrade x5090 version
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 9 * * 1"
+
+jobs:
+  upgrade-go:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Create token
+        id: app-token
+        uses: actions/create-github-app-token@v3
+        with:
+          app-id: ${{ vars.APP_ID }}
+          private-key: ${{ secrets.APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+
+      - name: Check for x509 updates
+        id: check
+        run: |
+          echo "needs_update=false" >> $GITHUB_OUTPUT
+
+          GO_VERSION=$(grep "^go " go.mod | awk '{print $2}')
+          go get "go@$GO_VERSION" golang.org/x/crypto/x509roots/fallback@latest
+          go mod tidy -go="$GO_VERSION"
+
+          version=$(grep golang.org/x/crypto/x509roots/fallback go.mod | cut -d- -f3)
+          echo "version=$version" >> $GITHUB_OUTPUT
+          git diff --quiet --exit-code || echo "needs_update=true" >> $GITHUB_OUTPUT
+
+      - name: Create Pull Request
+        if: steps.check.outputs.needs_update == 'true'
+        uses: peter-evans/create-pull-request@v8
+        with:
+          author: codereaper-automation[bot] <codereaper-automation[bot]@users.noreply.github.com>
+          title: "chore: upgrade x509 to ${{ steps.check.outputs.version }}"
+          commit-message: "chore: upgrade x509 to ${{ steps.check.outputs.version }}"
+          branch: chore/upgrade-go-${{ steps.check.outputs.version }}
+          add-paths: |
+            go.mod
+            go.sum
+          labels: go
+          token: ${{ steps.app-token.outputs.token }}
