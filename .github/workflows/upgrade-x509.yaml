@@ -1,6 +1,6 @@
 # A workflow to update a single dependency that dependabot fails to update. See https://github.com/dependabot/dependabot-core/issues/16539
 
-name: Upgrade x5090 version
+name: Upgrade x509 version
 
 on:
   workflow_dispatch:
@@ -8,7 +8,7 @@ on:
     - cron: "0 9 * * 1"
 
 jobs:
-  upgrade-go:
+  upgrade-x509:
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -20,7 +20,7 @@ jobs:
         id: app-token
         uses: actions/create-github-app-token@v3
         with:
-          app-id: ${{ vars.APP_ID }}
+          client-id: ${{ vars.APP_ID }}
           private-key: ${{ secrets.APP_PRIVATE_KEY }}
           owner: ${{ github.repository_owner }}
 
